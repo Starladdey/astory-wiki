@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Улучшение вещей | AStory Remake</title>
+<meta name="description" content="Свитки, лимит попыток, когда вещь ломается и какой свиток выгоднее.">
+<meta property="og:title" content="Улучшение вещей"><meta property="og:description" content="Свитки, лимит попыток, когда вещь ломается и какой свиток выгоднее."><meta property="og:type" content="website"><link rel="canonical" href="https://starladdey.github.io/astory-wiki/guides/upgrade.html"><meta property="og:url" content="https://starladdey.github.io/astory-wiki/guides/upgrade.html">
+<meta name="theme-color" content="#5f3a0d">
+<link rel="icon" href="../static/img/favicon.png">
+<link rel="alternate" hreflang="en" href="../en/guides/upgrade.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Seymour+One&display=swap">
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body class="" data-root="../" data-static="../static/">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top"><div class="in">
+<a class="logo" href="../index.html"><img src="../static/img/logo.webp" alt="AStory Remake" width="104" height="80"></a>
+<button class="burger" aria-expanded="false" aria-controls="nav">Меню</button>
+<nav id="nav" class="nav"><a href="../guides/index.html" aria-current=page>Гайды</a><a href="../builds/index.html">Сборки</a><a href="../gear/index.html">Топ шмот</a><a href="../items/index.html">Предметы</a><a href="../mobs/index.html">Монстры</a><a href="../maps/index.html">Карты</a><a href="../quests/index.html">Задания</a><a href="../tools/index.html">Инструменты</a></nav>
+<div class="find"><input id="q" type="search" autocomplete="off" placeholder="Найти предмет, монстра, гайд" aria-label="Поиск"><div id="hits" hidden></div></div>
+<a class="lng" href="../en/guides/upgrade.html" hreflang="en">EN</a>
+</div></header>
+<main id="main" class=""><nav class="crumbs" aria-label="Путь"><a href="../index.html">Главная</a><i>/</i><a href="../guides/index.html">Гайды</a><i>/</i><span>Улучшение вещей</span></nav>
+<article class='art'><h1>Улучшение вещей</h1><p class='lead'>Свитки, лимит попыток, когда вещь ломается и какой свиток выгоднее.</p><nav class="toc" aria-label="Содержание"><b>Содержание</b><ul><li><a href="#коротко">Коротко</a></li><li><a href="#свитки">Свитки</a></li><li><a href="#какой-свиток-выгоднее">Какой свиток выгоднее</a></li><li><a href="#если-не-повезло">Если не повезло</a></li><li><a href="#сверх-лимита">Сверх лимита</a></li></ul></nav><h2 id="коротко">Коротко</h2>
+<ul><li>Каждая попытка тратит одну из ограниченных попыток вещи, <b>даже неудачная</b>.</li><li>Пока попытки не кончились, вещь сломаться не может.</li><li>Чем выше качество вещи, тем больше попыток.</li></ul>
+<div class="tw"><table class=""><thead><tr><th>Качество вещи</th><th class=num>Попыток</th></tr></thead><tbody><tr><td><span class="tag n0">Обычный</span></td><td class=num>5</td></tr><tr><td><span class="tag n1">Необычный</span></td><td class=num>6</td></tr><tr><td><span class="tag n2">Редкий</span></td><td class=num>7</td></tr><tr><td><span class="tag n3">Герой</span></td><td class=num>8</td></tr><tr><td><span class="tag n4">Легенда</span></td><td class=num>9</td></tr></tbody></table></div>
+<p>Итоговый бонус равен числу удачных попыток, умноженному на прибавку свитка. Считать удобнее в <a href="../tools/upgrade.html">калькуляторе</a>.</p>
+<h2 id="свитки">Свитки</h2>
+<p>Свиток подбирается по уровню вещи: D до 19 уровня, C 20-39, B 40-59, A 60-79, S от 80. Для оружия и брони свитки разные.</p>
+<div class="tw"><table class=""><thead><tr><th>Свиток</th><th>Уровень вещи</th><th class=num>Шанс</th><th class=num>Прибавка за успех</th></tr></thead><tbody><tr><td>Простой</td><td>1-19</td><td class=num>70%</td><td class=num>+3%</td></tr><tr><td>Простой</td><td>20-39</td><td class=num>70%</td><td class=num>+3%</td></tr><tr><td>Простой</td><td>40-59</td><td class=num>70%</td><td class=num>+3%</td></tr><tr><td>Простой</td><td>60-79</td><td class=num>70%</td><td class=num>+3%</td></tr><tr><td>Отличный</td><td>1-19</td><td class=num>30%</td><td class=num>+6%</td></tr><tr><td>Отличный</td><td>20-39</td><td class=num>30%</td><td class=num>+6%</td></tr><tr><td>Отличный</td><td>40-59</td><td class=num>30%</td><td class=num>+6%</td></tr><tr><td>Отличный</td><td>60-79</td><td class=num>30%</td><td class=num>+6%</td></tr><tr><td>Отличный</td><td>80-99</td><td class=num>30%</td><td class=num>+6%</td></tr><tr><td>Особый</td><td>1-19</td><td class=num>80%</td><td class=num>+8%</td></tr><tr><td>Особый</td><td>20-39</td><td class=num>70%</td><td class=num>+8%</td></tr><tr><td>Особый</td><td>40-59</td><td class=num>60%</td><td class=num>+8%</td></tr><tr><td>Особый</td><td>60-79</td><td class=num>40%</td><td class=num>+8%</td></tr><tr><td>Особый</td><td>80-99</td><td class=num>20%</td><td class=num>+8%</td></tr><tr><td>Особый</td><td>1-99</td><td class=num>20%</td><td class=num>+10%</td></tr></tbody></table></div>
+<p>Простые свитки рангов D, C, B и A продают торговцы. Отличные падают с монстров и продаются за монеты репутации.</p>
+<h2 id="какой-свиток-выгоднее">Какой свиток выгоднее</h2>
+<p>Возьмём вещь качества «Герой», у неё 8 попыток:</p>
+<div class="tw"><table class=""><thead><tr><th>Свиток</th><th>В среднем</th><th>Если повезёт со всеми</th></tr></thead><tbody><tr><td>Простой, 70% и +3%</td><td>+16,8%</td><td>+24%</td></tr><tr><td>Отличный, 30% и +6%</td><td>+14,4%</td><td>+48%</td></tr><tr><td>Отличный с «Успешным улучшением», 60% и +6%</td><td>+28,8%</td><td>+48%</td></tr></tbody></table></div>
+<p>Выходит так:</p>
+<ol><li><b>Повседневную вещь</b> улучшай простыми свитками. Результат предсказуем.</li><li><b>Вещь на долгий срок</b> улучшай отличными, но только вместе с <a class="it" href="../items/12.html"><span class="ic g0"><img src="../static/img/i/premium_icon1_384_192.webp" alt="" loading="lazy" width="40" height="40"></span><span class="n n0">Успешное улучшение (1)</span></a>. Оно добавляет 30% к шансу, и средний итог почти удваивается.</li><li><a class="it" href="../items/11.html"><span class="ic g0"><img src="../static/img/i/premium_icon1_320_192.webp" alt="" loading="lazy" width="40" height="40"></span><span class="n n0">Дополнительное улучшение (2)</span></a> прибавляет к эффекту 5%. С простым свитком это 8% за успех вместо 3%, то есть выгоднее любого другого способа потратить этот предмет.</li></ol>
+<h2 id="если-не-повезло">Если не повезло</h2>
+<p>Неудачные попытки можно вернуть. Кузнецы <a href="../npcs/43.html">Кузнец Алфорд</a> в Альпии, <a href="../npcs/45.html">Кузнец Тида</a> в Силарисе и <a href="../npcs/136.html">Кузнец Меркава</a> в Пламении умеют сбросить неудачные попытки или все улучшения сразу. То же делают свитки ремонта из магазина. На вещи из премиум-магазина их уходит четыре.</p>
+<h2 id="сверх-лимита">Сверх лимита</h2>
+<p>Если все попытки до одной были удачными, вещь можно улучшать дальше. Шанс свитка при этом умножается:</p>
+<div class="tw"><table class=""><thead><tr><th>Сверх лимита</th><th class=num>Множитель шанса</th></tr></thead><tbody><tr><td>+1</td><td class=num>100%</td></tr><tr><td>+2</td><td class=num>80%</td></tr><tr><td>+3</td><td class=num>40%</td></tr><tr><td>+4</td><td class=num>20%</td></tr><tr><td>+5</td><td class=num>10%</td></tr><tr><td>+6</td><td class=num>5%</td></tr><tr><td>+7</td><td class=num>1%</td></tr><tr><td>+8</td><td class=num>0,5%</td></tr><tr><td>+9</td><td class=num>0,1%</td></tr><tr><td>+10</td><td class=num>0,05%</td></tr></tbody></table></div>
+<p>Провал на этом этапе обычную вещь уничтожает, а премиальную сбрасывает до нуля. Один шаг сверх лимита со 100% множителем ещё разумен, второй уже азарт.</p>
+<p class='note'>Правила лимита восстановлены по таблицам и коду сервера и совпадают с описанием оригинальной игры. Если на живом сервере что-то работает иначе, напиши нам, поправим.</p></article>
+</main>
+<footer class="bot"><div class="in">
+<p>Фанатская вики по серверу AStory Remake (первая часть игры, у нас её знали как «Фантазиум»).
+Цифры взяты из таблиц открытого релиза сервера за ноябрь 2026 года. На живом сервере часть значений может отличаться.</p>
+<p>Автор AStory Remake: <b>@sitxovski</b> (Discord). Исходники: <a href="https://github.com/sitxovski/AstoryClient">клиент</a>, <a href="https://github.com/sitxovski/AstoryServer">сервер</a>, <a href="https://github.com/sitxovski/AstoryAdminCenter">Admin Center</a>.
+<a href="https://discord.gg/DBPFczQKb2">Discord сервера</a>.</p>
+<p>Графика и названия принадлежат правообладателям игры. <a href="../about.html">О сайте</a></p>
+</div></footer>
+<script src="../static/app.js" defer></script>
+</body></html>
