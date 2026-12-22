@@ -20,23 +20,63 @@
   var hits = $('#hits'), index = null, sel = -1, field = null;
   function load() {
     if (!index) index = fetch(root + 'data/search.json').then(function (r) { return r.json(); }).then(function (l) {
-      l.forEach(function (x) { x.push(norm(x[1])); });
+      l.forEach(function (x) { x.n = norm(x[1]); x.a = norm(x[5] || ''); });
       return l;
     });
     return index;
   }
   function pic(x) {
     if (!x[3]) return '<span></span>';
-    return '<img src="' + stat + 'img/' + (x[0] === 'm' ? 'm/' : 'i/') + x[3] + '.webp" alt="">';
+    return '<img src="' + stat + 'img/' + (x[0] === 'm' ? 'm/' : x[0] === 's' ? 's/' : 'i/') + x[3] + '.webp" alt="">';
+  }
+  var EN = "`qwertyuiop[]asdfghjkl;'zxcvbnm,.", RU = 'ёйцукенгшщзхъфывапролджэячсмитьбю';
+  function swap(s) {            // набрали не в той раскладке
+    var ab = /[а-яё]/i.test(s) ? [RU, EN] : [EN, RU];
+    return s.toLowerCase().replace(/./g, function (c) { var i = ab[0].indexOf(c); return i < 0 ? c : ab[1][i]; });
+  }
+  function near(a, b, m) {      // начало слова b отличается от a не больше чем на m правок
+    var p = [], i, j;
+    for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var c = [i], low = i;
+      for (j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); low = Math.min(low, c[j]); }
+      if (low > m) return 99;
+      p = c;
+    }
+    return Math.min.apply(null, p.slice(Math.max(0, a.length - m)));
+  }
+  function exact(l, q) {
+    var full = norm(q).trim(), w = full.split(/\s+/).filter(Boolean), out = [];
+    if (!w.length) return out;
+    l.forEach(function (x, i) {
+      var has = function (n) { return w.every(function (z) { return n.indexOf(z) >= 0; }); };
+      var n = has(x.n) ? x.n : x.a && has(x.a) ? x.a : '';
+      if (!n) return;
+      var p = n.indexOf(w[0]);
+      out.push([(n === full ? 0 : p === 0 ? 1 : /[^а-яa-z]/.test(n[p - 1]) ? 2 : 3) + (n === x.n ? 0 : 0.5) + n.length / 1000, i]);
+    });
+    return out;
+  }
+  function fuzzy(l, q) {
+    var w = norm(q).split(/\s+/).filter(function (z) { return z.length > 3; }), out = [];
+    if (!w.length) return out;
+    l.forEach(function (x, i) {
+      var parts = (x.n + ' ' + x.a).split(/[^а-яa-z0-9]+/), sum = 0;
+      for (var k = 0; k < w.length; k++) {
+        var m = w[k].length > 6 ? 2 : 1, best = 99;
+        for (var j = 0; j < parts.length; j++) if (parts[j].length > 2) best = Math.min(best, near(w[k], parts[j], m));
+        if (best > m) return;
+        sum += best;
+      }
+      out.push([sum + x.n.length / 1000, i]);
+    });
+    return out;
   }
   function find(l, q) {
-    var w = norm(q).split(/\s+/).filter(Boolean), out = [];
-    l.forEach(function (x, i) {
-      var n = x[5];
-      for (var k = 0; k < w.length; k++) if (n.indexOf(w[k]) < 0) return;
-      var p = n.indexOf(w[0]);
-      out.push([(n === norm(q) ? 0 : p === 0 ? 1 : /[^а-яa-z]/.test(n[p - 1]) ? 2 : 3) + n.length / 1000, i]);
-    });
+    var out = exact(l, q);
+    if (!out.length) out = exact(l, swap(q));
+    if (!out.length) out = fuzzy(l, q);
+    if (!out.length) out = fuzzy(l, swap(q));
     return out.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).slice(0, 30).map(function (o) { return l[o[1]]; });
   }
   function place() {
@@ -76,6 +116,9 @@
       } else if (ev.key === 'Escape') hits.hidden = true;
     });
   });
+  document.addEventListener('keydown', function (ev) {
+    if ((ev.key === '/' || ev.code === 'Slash') && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { ev.preventDefault(); ($('.bigq input') || $('#q')).focus(); }
+  });
   $$('.bigq').forEach(function (f) { f.addEventListener('submit', function (ev) { ev.preventDefault(); }); });
   document.addEventListener('click', function (ev) {
     if (!hits.hidden && !hits.contains(ev.target) && ev.target !== field) hits.hidden = true;
@@ -83,10 +126,39 @@
   addEventListener('scroll', function () { if (!hits.hidden && field) place(); }, { passive: true });
   addEventListener('resize', function () { if (!hits.hidden && field) place(); });
 
+  // ---------------------------------------------------------------- отметки о выполнении, живут в браузере
+  function marks(k) { try { return JSON.parse(localStorage.getItem('astory-done-' + k)) || {}; } catch (e) { return {}; } }
+  function mark(k, id, on) {
+    var m = marks(k);
+    if (on) m[id] = 1; else delete m[id];
+    try { localStorage.setItem('astory-done-' + k, JSON.stringify(m)); } catch (e) { /* приватный режим */ }
+  }
+  $$('[data-done]').forEach(function (c) {
+    c.checked = !!marks(c.dataset.done)[c.value];
+    c.addEventListener('change', function () { mark(c.dataset.done, c.value, c.checked); });
+  });
+
   // ---------------------------------------------------------------- фильтр и сортировка списков
   $$('[data-filter]').forEach(function (f) {
     var tbl = $('table.list'), rows = $$('tbody tr', tbl), out = $('output', f);
     rows.forEach(function (r) { r._n = norm(r.textContent); });
+    var track = f.dataset.track, hide = null;
+    if (track) {
+      var saved = marks(track), lab = document.createElement('label');
+      lab.innerHTML = '<input type="checkbox">' + T('Скрыть выполненные', 'Hide done');
+      hide = $('input', lab);
+      f.insertBefore(lab, out);
+      rows.forEach(function (r) {
+        var c = document.createElement('input');
+        c.type = 'checkbox';
+        c.className = 'dn';
+        c.checked = !!saved[r.dataset.id];
+        c.setAttribute('aria-label', T('Выполнено: ', 'Done: ') + r.cells[0].textContent);
+        r.classList.toggle('was', c.checked);
+        r.cells[0].insertBefore(c, r.cells[0].firstChild);
+        c.addEventListener('change', function () { mark(track, r.dataset.id, c.checked); r.classList.toggle('was', c.checked); run(); });
+      });
+    }
     function run() {
       var g = function (k) { return $('[data-k=' + k + ']', f); };
       var q = norm(g('q').value.trim()), lo = g('lo') ? +g('lo').value || 0 : 0, hi = g('hi') ? +g('hi').value || 999 : 999;
@@ -94,12 +166,12 @@
       var free = g('f') && g('f').checked, n = 0;
       rows.forEach(function (r) {
         var v = +r.dataset.v || 0;
-        var ok = (!q || r._n.indexOf(q) >= 0) && v >= lo && v <= hi && (!free || r.dataset.f === '1') &&
+        var ok = (!q || r._n.indexOf(q) >= 0) && v >= lo && v <= hi && (!free || r.dataset.f === '1') && !(hide && hide.checked && r.classList.contains('was')) &&
           (!cb.length || cls.some(function (c) { return (r.dataset.c || '').indexOf(c) >= 0; }));
         r.hidden = !ok;
         if (ok) n++;
       });
-      out.textContent = T('Показано: ', 'Shown: ') + fmt(n);
+      out.textContent = T('Показано: ', 'Shown: ') + fmt(n) + (track ? T(', выполнено: ', ', done: ') + fmt(rows.filter(function (r) { return r.classList.contains('was'); }).length) + T(' из ', ' of ') + fmt(rows.length) : '');
     }
     f.addEventListener('input', run);
     f.addEventListener('submit', function (ev) { ev.preventDefault(); });
@@ -319,7 +391,15 @@
       line(T('Откуда', 'Source'), cols.map(function (c) { return c.g[12] ? T('добывается в игре', 'in game') : T('премиум-магазин', 'premium shop'); }));
       host.innerHTML = '<div class="tw"><table>' + rows.join('') + '</table></div>';
     }
-    function all() { picks(); tbl(); }
+    function all() {
+      picks();
+      tbl();
+      if (list.length) history.replaceState(null, '', location.pathname + (chosen.length ? '?s=' + chosen.map(function (g) { return g[13]; }).join('.') + '&l=' + (+f.lvl.value || 1) + (+f.up.value ? '&u=' + +f.up.value : '') : ''));
+    }
+    $('[data-copy]', box).addEventListener('click', function () {
+      var b = this;
+      navigator.clipboard.writeText(location.href).then(function () { b.textContent = T('Ссылка скопирована', 'Link copied'); });
+    });
     box.addEventListener('input', function (ev) {
       if (ev.target === f.kind || ev.target === f.cl) {
         var k = f.kind.value, c = /sword|spear|twohand|shield/.test(k) ? 'F' : /bow|ballista/.test(k) ? 'A' : k === 'staff' ? 'M' : '';
@@ -338,6 +418,8 @@
       list = l;
       var id = +(new URLSearchParams(location.search).get('i') || 0), g = id && l.filter(function (x) { return x[0] === id; }).sort(function (a, b) { return b[4] - a[4]; })[0];
       if (g) { f.kind.value = g[2]; if (g[3]) f.cl.value = g[3]; f.lvl.value = Math.max(g[5], g[7].length ? 60 : g[5]); chosen = [g]; }
+      var u = new URLSearchParams(location.search), s = (u.get('s') || '').split('.').map(function (c) { return l.filter(function (x) { return x[13] === +c; })[0]; }).filter(Boolean).slice(0, 4);
+      if (s.length) { f.kind.value = s[0][2]; if (s[0][3]) f.cl.value = s[0][3]; f.lvl.value = +u.get('l') || 60; f.up.value = +u.get('u') || 0; chosen = s; }
       all();
     });
   });
